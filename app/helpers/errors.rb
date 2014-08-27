@@ -1,5 +1,5 @@
-module PRGMQ
-  module CAP
+module GMQ
+  module Workers
 
     # TODO:
     # these are actually errors from the API. We might recode this file in the
@@ -9,7 +9,7 @@ module PRGMQ
     # for the time being, we won't use it, if at any point we have something
     # we need to throw, we'll delete everything here and create our own error
     # class. something like: class DtopDownError < AppError.  Where AppError
-    # is our generic error class. class AppError < RuntimeError.  
+    # is our generic error class. class AppError < RuntimeError.
 
     class AppError < RuntimeError
       # data is the method used to return hashes with http and app errors.
@@ -39,7 +39,7 @@ module PRGMQ
     ########                   Missing                      ########
     ################################################################
 
-    class MissingTransactionId < PRGMQ::CAP::AppError
+    class MissingTransactionId < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -50,7 +50,7 @@ module PRGMQ
       end
     end
 
-    class MissingEmail < PRGMQ::CAP::AppError
+    class MissingEmail < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -61,7 +61,7 @@ module PRGMQ
       end
     end
 
-    class MissingCertificateBase64 < PRGMQ::CAP::AppError
+    class MissingCertificateBase64 < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -72,7 +72,7 @@ module PRGMQ
       end
     end
 
-    class MissingSSN < PRGMQ::CAP::AppError
+    class MissingSSN < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -83,7 +83,7 @@ module PRGMQ
       end
     end
 
-    class MissingLicenseNumber < PRGMQ::CAP::AppError
+    class MissingLicenseNumber < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -94,7 +94,7 @@ module PRGMQ
       end
     end
 
-    class MissingFirstName < PRGMQ::CAP::AppError
+    class MissingFirstName < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -105,7 +105,7 @@ module PRGMQ
       end
     end
 
-    class MissingLastName < PRGMQ::CAP::AppError
+    class MissingLastName < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -116,7 +116,7 @@ module PRGMQ
       end
     end
 
-    class MissingBirthDate < PRGMQ::CAP::AppError
+    class MissingBirthDate < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -127,7 +127,7 @@ module PRGMQ
       end
     end
 
-    class MissingResidency < PRGMQ::CAP::AppError
+    class MissingResidency < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -138,7 +138,7 @@ module PRGMQ
       end
     end
 
-    class MissingClientIP < PRGMQ::CAP::AppError
+    class MissingClientIP < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -149,7 +149,7 @@ module PRGMQ
       end
     end
 
-    class MissingStatus < PRGMQ::CAP::AppError
+    class MissingStatus < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -160,7 +160,7 @@ module PRGMQ
       end
     end
 
-    class MissingReason < PRGMQ::CAP::AppError
+    class MissingReason < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -172,7 +172,7 @@ module PRGMQ
     end
 
 
-    class MissingAnalystApprovalDate < PRGMQ::CAP::AppError
+    class MissingAnalystApprovalDate < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -183,7 +183,7 @@ module PRGMQ
         }
       end
     end
-    class MissingAnalystTransactionId < PRGMQ::CAP::AppError
+    class MissingAnalystTransactionId < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -195,7 +195,7 @@ module PRGMQ
       end
     end
 
-    class MissingAnalystInternalStatusId < PRGMQ::CAP::AppError
+    class MissingAnalystInternalStatusId < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -207,7 +207,7 @@ module PRGMQ
       end
     end
 
-    class MissingAnalystDecisionCode < PRGMQ::CAP::AppError
+    class MissingAnalystDecisionCode < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -219,7 +219,7 @@ module PRGMQ
       end
     end
 
-    class MissingAnalystId < PRGMQ::CAP::AppError
+    class MissingAnalystId < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -231,7 +231,7 @@ module PRGMQ
       end
     end
 
-    class MissingAnalystFullname < PRGMQ::CAP::AppError
+    class MissingAnalystFullname < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -243,7 +243,7 @@ module PRGMQ
       end
     end
 
-    class MissingLanguage < PRGMQ::CAP::AppError
+    class MissingLanguage < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -260,7 +260,7 @@ module PRGMQ
     ########                   Invalid                      ########
     ################################################################
 
-    class InvalidTransactionId < PRGMQ::CAP::AppError
+    class InvalidTransactionId < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -271,7 +271,7 @@ module PRGMQ
       end
     end
 
-    class InvalidEmail < PRGMQ::CAP::AppError
+    class InvalidEmail < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -282,7 +282,7 @@ module PRGMQ
       end
     end
 
-    class InvalidStatus < PRGMQ::CAP::AppError
+    class InvalidStatus < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -295,7 +295,7 @@ module PRGMQ
       end
     end
 
-    class InvalidSSN < PRGMQ::CAP::AppError
+    class InvalidSSN < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -306,7 +306,7 @@ module PRGMQ
       end
     end
 
-    class InvalidSSN < PRGMQ::CAP::AppError
+    class InvalidSSN < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -317,7 +317,7 @@ module PRGMQ
       end
     end
 
-    class InvalidLicenseNumber < PRGMQ::CAP::AppError
+    class InvalidLicenseNumber < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -328,7 +328,7 @@ module PRGMQ
       end
     end
 
-    class InvalidFirstName < PRGMQ::CAP::AppError
+    class InvalidFirstName < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -340,7 +340,7 @@ module PRGMQ
     end
 
 
-    class InvalidBirthDate < PRGMQ::CAP::AppError
+    class InvalidBirthDate < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -351,7 +351,7 @@ module PRGMQ
       end
     end
 
-    class InvalidResidency < PRGMQ::CAP::AppError
+    class InvalidResidency < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -362,7 +362,7 @@ module PRGMQ
       end
     end
 
-    class InvalidClientIP < PRGMQ::CAP::AppError
+    class InvalidClientIP < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -373,7 +373,7 @@ module PRGMQ
       end
     end
 
-    class InvalidReason < PRGMQ::CAP::AppError
+    class InvalidReason < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -384,7 +384,7 @@ module PRGMQ
       end
     end
 
-    class InvalidCertificateBase64 < PRGMQ::CAP::AppError
+    class InvalidCertificateBase64 < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -395,7 +395,7 @@ module PRGMQ
       end
     end
 
-    class InvalidMiddleName < PRGMQ::CAP::AppError
+    class InvalidMiddleName < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -406,7 +406,7 @@ module PRGMQ
       end
     end
 
-    class InvalidLastName < PRGMQ::CAP::AppError
+    class InvalidLastName < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -417,7 +417,7 @@ module PRGMQ
       end
     end
 
-    class InvalidMotherLastName < PRGMQ::CAP::AppError
+    class InvalidMotherLastName < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -428,7 +428,7 @@ module PRGMQ
       end
     end
 
-    class NotOldEnough < PRGMQ::CAP::AppError
+    class NotOldEnough < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -439,7 +439,7 @@ module PRGMQ
       end
     end
 
-    class InvalidAnalystApprovalDate < PRGMQ::CAP::AppError
+    class InvalidAnalystApprovalDate < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -452,7 +452,7 @@ module PRGMQ
       end
     end
 
-    class InvalidAnalystDecisionCode < PRGMQ::CAP::AppError
+    class InvalidAnalystDecisionCode < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -463,7 +463,7 @@ module PRGMQ
       end
     end
 
-    class InvalidAnalystId < PRGMQ::CAP::AppError
+    class InvalidAnalystId < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -474,7 +474,7 @@ module PRGMQ
       end
     end
 
-    class InvalidAnalystFullname < PRGMQ::CAP::AppError
+    class InvalidAnalystFullname < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -485,7 +485,7 @@ module PRGMQ
       end
     end
 
-    class InvalidLanguage < PRGMQ::CAP::AppError
+    class InvalidLanguage < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -501,7 +501,7 @@ module PRGMQ
     ################################################################
 
 
-    class InvalidCredentials < PRGMQ::CAP::AppError
+    class InvalidCredentials < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "401 Unauthorized",
                        "http_code" => 401,
@@ -513,7 +513,7 @@ module PRGMQ
       end
     end
 
-    class InvalidAccess < PRGMQ::CAP::AppError
+    class InvalidAccess < GMQ::Workers::AppError
       def self.data
         { "error" => {  "http_error" => "403 Forbidden",
                         "http_code" => 403 ,
@@ -525,7 +525,7 @@ module PRGMQ
       end
     end
 
-    class InvalidParameters < PRGMQ::CAP::AppError
+    class InvalidParameters < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_error" => "400 Bad Request",
                        "http_code" => 400,
@@ -541,7 +541,7 @@ module PRGMQ
     ########                 Not Found                      ########
     ################################################################
 
-    class ResourceNotFound < PRGMQ::CAP::AppError
+    class ResourceNotFound < GMQ::Workers::AppError
       def self.data
         { "error" => {  "http_error" => "404 Not Found",
                         "http_code" => 404,
@@ -556,7 +556,7 @@ module PRGMQ
       end
     end
 
-    class ItemNotFound < PRGMQ::CAP::AppError
+    class ItemNotFound < GMQ::Workers::AppError
       def self.data
         { "error" => {  "http_error" => "404 Not Found",
                         "http_code" => 404,
@@ -574,7 +574,7 @@ module PRGMQ
     ########               Internal Errors                  ########
     ################################################################
 
-    class InvalidAccessGroup < PRGMQ::CAP::AppError
+    class InvalidAccessGroup < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_message" => "500 Internal Server Error",
                        "http_code" => 500,
@@ -588,7 +588,7 @@ module PRGMQ
       end
     end
 
-    class MissingConfigFile < PRGMQ::CAP::AppError
+    class MissingConfigFile < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_message" => "500 Internal Server Error",
                        "http_code" => 500,
@@ -600,7 +600,7 @@ module PRGMQ
       end
     end
 
-    class InvalidConfigFile < PRGMQ::CAP::AppError
+    class InvalidConfigFile < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_message" => "500 Internal Server Error",
                        "http_code" => 500,
@@ -612,7 +612,7 @@ module PRGMQ
       end
     end
 
-    class MissingAccessGroup < PRGMQ::CAP::AppError
+    class MissingAccessGroup < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_message" => "500 Internal Server Error",
                        "http_code" => 500,
@@ -624,7 +624,7 @@ module PRGMQ
       end
     end
 
-    class InvalidPasskeyLength < PRGMQ::CAP::AppError
+    class InvalidPasskeyLength < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_message" => "500 Internal Server Error",
                        "http_code" => 500,
@@ -636,7 +636,7 @@ module PRGMQ
       end
     end
 
-    class InvalidNonJsonRecord < PRGMQ::CAP::AppError
+    class InvalidNonJsonRecord < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_message" => "500 Internal Server Error",
                        "http_code" => 500,
@@ -649,7 +649,7 @@ module PRGMQ
       end
     end
 
-    class InvalidErrorProvided < PRGMQ::CAP::AppError
+    class InvalidErrorProvided < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_message" => "500 Internal Server Error",
                        "http_code" => 500,
@@ -669,7 +669,7 @@ module PRGMQ
     ################################################################
 
 
-    class GMQUnavailable < PRGMQ::CAP::AppError
+    class GMQUnavailable < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_message" => "502 Internal Server Error",
                        "http_code" => 502,
@@ -681,7 +681,7 @@ module PRGMQ
       end
     end
 
-    class StoreUnavailable < PRGMQ::CAP::AppError
+    class StoreUnavailable < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_message" => "502 Internal Server Error",
                        "http_code" => 502,
@@ -697,7 +697,7 @@ module PRGMQ
     ########            Down for Maintenance                ########
     ################################################################
 
-    class ServiceUnavailable < PRGMQ::CAP::AppError
+    class ServiceUnavailable < GMQ::Workers::AppError
       def self.data
         { "error" => { "http_message" => "503 Service Unavailable",
                        "http_code" => 503,
