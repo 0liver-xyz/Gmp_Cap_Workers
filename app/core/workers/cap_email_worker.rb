@@ -9,19 +9,28 @@ module GMQ
     class EmailWorker < GMQ::Workers::BaseWorker
 
       def self.perform(*args)
+
         payload = args[0]
-        if payload.has_key? "message"
-          puts "\n\nPAYLOAD: #{payload["message"]}\n\n"
-          t = Transaction.find(payload["id"])
-          puts "Found Transaction email: #{t.email}".red
-          Mailer.mail(t.email,
-                      Config.all["system"]["smtp"]["from"],
-                      "PR.Gov Test",
-                      "This is the text",
-                      "#{payload["message"]}<br>Your transaction is "+
-                      "#{payload["id"]}</b>")
+        if payload.has_key? "text_message" or payload.has_key["html_message"]
+
+          # Let's fetch the transaction from the Data Store.
+          # The following line returns GMQ::Workers::TransactionNotFound
+          # if the given Transaction id is not found in the system.
+          # BaseWorker will not retry a job for a transaction that is not found.
+          transaction = Transaction.find(payload["id"])
+
+          puts "Found Transaction email: #{transaction.email}".red
+
+          # Append the email
+          payload["to"] = transaction.email
+          payload["from"]  = Config.all["system"]["smtp"]["from"]
+          payload["subject"] = "PR.Gov Certificado de Buena Conducta / Goodstanding Certificate"
+
+          # Use our GMQ Mailer class to mail the payload.
+          Mailer.mail_payload(payload)
         else
           puts "\n\nNO PAYLOAD #{payload}\n\n"
+          raise StandardError, "No text_message or html_message in email"
         end
         # data hash:
         # to
