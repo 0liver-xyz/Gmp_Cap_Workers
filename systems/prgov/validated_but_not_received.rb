@@ -1,3 +1,12 @@
+#!/usr/bin/env ruby
+# First, fix the paths so that everything under this directory
+# is in the ruby path. This way we don't have to include relative filepaths
+$: << File.expand_path(File.dirname(__FILE__) +"/")
+
+puts "URL: #{File.expand_path(File.dirname(__FILE__) +"/")}"
+
+Dir.chdir File.expand_path(File.dirname(__FILE__) +"/")
+
 require '../lib/rest'
 require 'resque'
 require 'resque-scheduler'
