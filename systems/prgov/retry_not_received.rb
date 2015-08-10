@@ -6,6 +6,7 @@ puts "URL: #{File.expand_path(File.dirname(__FILE__) +"/")}"
 
 Dir.chdir File.expand_path(File.dirname(__FILE__) +"/")
 
+require 'time'
 require '../lib/rest'
 require 'resque'
 require 'resque-scheduler'
@@ -65,6 +66,17 @@ keys.each do |key|
 		exit
 	end
 	if(tx.state.to_s == "waiting_for_sijc_to_generate_cert")
+		today = Time.now
+		tx_date = Time.parse tx.updated_at.to_s 
+	
+		# if this is a transaction from today less than one hour ago 
+		if(today.month == tx_date.month and today.day == tx_date.day and today.year == tx_date.year and today.hour == tx_date.hour)
+			# skip it
+			puts "Skipping #{tx.id} as it was last updated today. "+
+			     "less than an hour ago."
+			next 
+		end
+
 		waiting += 1
 		# sleep one second before re-queing to do this 
 		# in a gentler way. We have about 30 workers per server, so 
